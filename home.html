@@ -1,175 +1,1111 @@
-    ══════════════════════════════════ */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VÔGE — New Season</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f5f0e8;
+      --charcoal: #1a1a18;
+      --sand: #c9b99a;
+      --rust: #b5451b;
+      --muted: #8a8278;
+      --white: #fdfcf9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--charcoal);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+    }
+    .cursor-follower {
+      width: 36px; height: 36px;
+      border: 1px solid var(--charcoal);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s ease, opacity 0.3s ease;
+      opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+      mix-blend-mode: multiply;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 400;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--charcoal);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-icons { display: flex; gap: 22px; align-items: center; }
+    .nav-icons svg { width: 20px; height: 20px; cursor: none; stroke: var(--charcoal); fill: none; }
+
+    /* HERO */
     .hero {
-      height: calc(100vh - 64px);
-      display: grid; grid-template-columns: 1fr 1fr;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
       overflow: hidden;
     }
     .hero-left {
-      background: var(--black);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 64px 56px;
-      position: relative; overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+      position: relative;
+      z-index: 2;
     }
-    .hero-left::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 30% 70%, rgba(200,169,110,0.15) 0%, transparent 60%);
-    }
-    .hero-eyebrow {
-      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--accent); font-weight: 500; margin-bottom: 20px;
+    .hero-tag {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 0.3s;
     }
     .hero-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(3.5rem, 6vw, 6rem);
-      font-weight: 900; line-height: 0.95;
-      color: var(--cream); margin-bottom: 28px;
+      font-size: clamp(64px, 7vw, 108px);
+      line-height: 0.92;
+      font-weight: 900;
+      color: var(--charcoal);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.9s forwards 0.5s;
     }
-    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rust);
+    }
     .hero-desc {
-      font-size: 0.95rem; color: var(--warm-grey);
-      line-height: 1.7; max-width: 340px; margin-bottom: 48px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 340px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.9s forwards 0.7s;
     }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--accent); color: var(--black);
-      padding: 14px 32px; font-size: 0.78rem; letter-spacing: 0.15em;
-      text-transform: uppercase; font-weight: 500;
-      border: none; cursor: pointer;
-      transition: background 0.25s, transform 0.2s;
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--charcoal);
+      padding: 18px 40px;
+      width: fit-content;
+      transition: background 0.3s, color 0.3s;
+      opacity: 0;
+      animation: fadeUp 0.9s forwards 0.9s;
     }
-    .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: transparent; color: var(--black);
-      padding: 13px 32px; font-size: 0.78rem; letter-spacing: 0.15em;
-      text-transform: uppercase; font-weight: 500;
-      border: 1px solid var(--black); cursor: pointer;
-      transition: all 0.25s;
-    }
-    .btn-secondary:hover { background: var(--black); color: var(--cream); }
+    .hero-cta:hover { background: var(--rust); }
+    .hero-cta svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+
     .hero-right {
-      background: #1A1510;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
+      position: relative;
+      overflow: hidden;
+      background: #d6c9b5;
     }
-    .hero-model-placeholder {
+    .hero-image {
       width: 100%; height: 100%;
-      background: linear-gradient(160deg, #2a2118 0%, #1a1510 40%, #0f0c08 100%);
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 16px;
+      object-fit: cover;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards 0.2s;
+      transform: scale(1.04);
+      transition: transform 8s ease;
     }
-    .hero-model-icon {
-      font-size: 8rem; opacity: 0.12;
+    .hero-right:hover .hero-image { transform: scale(1); }
+
+    .hero-image-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #d6c9b5 0%, #b8a98c 40%, #9e8e72 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards 0.2s;
     }
-    .hero-tag {
-      position: absolute; bottom: 48px; right: 40px;
-      background: var(--accent); padding: 10px 20px;
-      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-      font-weight: 600; color: var(--black);
+    .hero-image-placeholder svg {
+      width: 80px; opacity: 0.3;
     }
-    .marquee-strip {
-      background: var(--black); color: var(--cream);
-      padding: 14px 0; overflow: hidden; white-space: nowrap;
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px; right: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeIn 1s forwards 1.2s;
     }
-    .marquee-inner {
-      display: inline-flex; gap: 48px;
+    .hero-scroll-line {
+      width: 40px; height: 1px;
+      background: var(--sand);
+      animation: lineExpand 1.5s ease 1.5s both;
+    }
+    .hero-number {
+      position: absolute;
+      bottom: 40px; left: 60px;
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(26,26,24,0.05);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--charcoal);
+      padding: 16px 0;
+    }
+    .marquee {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
       animation: marquee 20s linear infinite;
     }
-    .marquee-inner span { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
-    .marquee-inner .dot { color: var(--accent); }
-    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
- 
-    .featured-section { padding: 96px 48px; }
-    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
-    .section-title {
+    .marquee-item {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sand);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .marquee-dot { width: 4px; height: 4px; background: var(--rust); border-radius: 50%; }
+
+    /* COLLECTIONS */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 60px;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--sand);
+    }
+
+    .collections {
+      padding: 120px 60px;
+    }
+    .collections-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+    }
+    .collections-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 700; line-height: 1.1;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 700;
+      line-height: 1.1;
     }
-    .section-title em { font-style: italic; }
-    .view-all-link {
-      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
-      font-weight: 500; color: var(--warm-grey); cursor: pointer;
-      border-bottom: 1px solid var(--warm-grey); padding-bottom: 2px;
-      background: none; border-left: none; border-top: none; border-right: none;
-      transition: color 0.2s, border-color 0.2s;
+    .collections-title span { font-style: italic; color: var(--rust); }
+    .view-all {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--sand);
+      padding-bottom: 4px;
+      transition: color 0.3s, border-color 0.3s;
     }
-    .view-all-link:hover { color: var(--accent); border-color: var(--accent); }
-    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .product-card {
-      cursor: pointer;
-      transition: transform 0.3s;
+    .view-all:hover { color: var(--rust); border-color: var(--rust); }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
     }
-    .product-card:hover { transform: translateY(-4px); }
-    .product-img {
+    .collection-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .collection-card:first-child { grid-row: span 2; }
+    .card-image {
+      width: 100%;
       aspect-ratio: 3/4;
-      background: var(--charcoal);
-      position: relative; overflow: hidden; margin-bottom: 16px;
-      display: flex; align-items: center; justify-content: center;
+      display: block;
+      overflow: hidden;
     }
-    .product-img-bg {
+    .collection-card:first-child .card-image { aspect-ratio: auto; height: 100%; }
+    .card-img-inner {
       width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 5rem; opacity: 0.2;
-      transition: transform 0.5s ease;
+      transition: transform 0.7s ease;
     }
-    .product-card:hover .product-img-bg { transform: scale(1.05); }
-    .product-badge {
-      position: absolute; top: 16px; left: 16px;
-      background: var(--accent); color: var(--black);
-      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
-      font-weight: 600; padding: 4px 10px;
+    .collection-card:hover .card-img-inner { transform: scale(1.06); }
+    .card-placeholder {
+      width: 100%; height: 100%;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .product-badge.sale { background: var(--red); color: white; }
-    .quick-add {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: var(--black); color: var(--cream);
-      padding: 12px; text-align: center;
-      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
-      font-weight: 500; transform: translateY(100%);
-      transition: transform 0.3s; border: none; cursor: pointer; width: 100%;
+    .card-placeholder svg { width: 50px; opacity: 0.25; }
+    .card-info {
+      padding: 20px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
     }
-    .product-card:hover .quick-add { transform: translateY(0); }
-    .product-name {
+    .card-name {
       font-family: 'Playfair Display', serif;
-      font-size: 1.05rem; font-weight: 600; margin-bottom: 4px;
+      font-size: 18px;
+      font-weight: 400;
     }
-    .product-category {
-      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--warm-grey); margin-bottom: 8px;
+    .card-sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
     }
-    .product-price { font-size: 0.9rem; font-weight: 500; }
-    .product-price .old { text-decoration: line-through; color: var(--warm-grey); margin-right: 8px; font-weight: 400; }
-    .product-price .sale-price { color: var(--red); }
- 
-    .editorial-section {
-      padding: 0 48px 96px;
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px;
+    .card-price {
+      font-size: 14px;
+      color: var(--muted);
     }
-    .editorial-card {
-      position: relative; overflow: hidden; cursor: pointer;
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,24,0);
+      transition: background 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+    }
+    .collection-card:hover .card-overlay { background: rgba(26,26,24,0.2); }
+    .card-quick {
+      background: var(--white);
+      color: var(--charcoal);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .collection-card:hover .card-quick { opacity: 1; transform: translateY(0); }
+
+    /* BANNER */
+    .banner {
+      margin: 0 60px;
       background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      min-height: 420px;
     }
-    .editorial-card-inner {
-      aspect-ratio: 4/5;
-      display: flex; align-items: flex-end; padding: 48px;
-      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
-      position: relative; z-index: 1;
+    .banner-content {
+      padding: 80px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .editorial-bg {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 10rem; opacity: 0.1;
-      transition: transform 0.6s ease;
+    .banner-tag {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 24px;
     }
-    .editorial-card:hover .editorial-bg { transform: scale(1.05); }
-    .editorial-content h3 {
+    .banner-title {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 8px;
+      font-size: clamp(36px, 3.5vw, 54px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
     }
-    .editorial-content p { color: rgba(245,240,232,0.6); font-size: 0.88rem; line-height: 1.6; }
-    .editorial-right { display: flex; flex-direction: column; gap: 24px; }
-    .editorial-card-sm .editorial-card-inner { aspect-ratio: unset; height: 100%; min-height: 260px; }
- 
-    /*
+    .banner-title em { font-style: italic; color: var(--sand); }
+    .banner-text {
+      font-size: 14px;
+      color: #7a7570;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 320px;
+    }
+    .banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      background: var(--cream);
+      padding: 16px 36px;
+      width: fit-content;
+      transition: background 0.3s;
+    }
+    .banner-cta:hover { background: var(--rust); color: var(--white); }
+    .banner-visual {
+      background: linear-gradient(135deg, #3a3530 0%, #5c5245 50%, #7a6e60 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .banner-visual::after {
+      content: 'SS\'26';
+      font-family: 'Playfair Display', serif;
+      font-size: 130px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.05);
+      position: absolute;
+    }
+    .banner-icon {
+      width: 80px; opacity: 0.2;
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--sand);
+      border: 1px solid var(--sand);
+    }
+    .feature {
+      background: var(--cream);
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      transition: background 0.3s;
+    }
+    .feature:hover { background: var(--white); }
+    .feature-icon { width: 36px; opacity: 0.6; }
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .feature-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 120px 60px;
+      text-align: center;
+    }
+    .testimonials-header { margin-bottom: 70px; }
+    .testimonials-header .section-label { justify-content: center; }
+    .testimonials-header .section-label::before { display: none; }
+    .testimonials-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 700;
+    }
+    .testimonials-title em { font-style: italic; color: var(--rust); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      text-align: left;
+    }
+    .testi-card {
+      padding: 44px 40px;
+      border: 1px solid #e0d8cc;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .testi-card:hover { border-color: var(--sand); transform: translateY(-4px); }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      line-height: 0.6;
+      color: var(--sand);
+      margin-bottom: 20px;
+    }
+    .testi-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--charcoal);
+      font-style: italic;
+      margin-bottom: 30px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--white);
+    }
+    .testi-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    .testi-location {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .stars { color: var(--rust); font-size: 13px; margin-bottom: 16px; }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: var(--charcoal);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .newsletter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+    }
+    .newsletter-title em { font-style: italic; color: var(--sand); }
+    .newsletter-sub {
+      font-size: 14px;
+      color: #7a7570;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nl-input-wrap {
+      display: flex;
+    }
+    .nl-input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid #3a3530;
+      border-right: none;
+      padding: 18px 24px;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .nl-input::placeholder { color: #5a5550; }
+    .nl-input:focus { border-color: var(--sand); }
+    .nl-btn {
+      background: var(--rust);
+      border: none;
+      padding: 18px 30px;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      cursor: none;
+      transition: background 0.3s;
+    }
+    .nl-btn:hover { background: #c84e20; }
+    .nl-privacy {
+      font-size: 11px;
+      color: #4a4540;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111110;
+      padding: 80px 60px 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid #2a2a28;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .footer-desc {
+      font-size: 13px;
+      color: #5a5550;
+      line-height: 1.8;
+      max-width: 260px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid #2a2a28;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .social-link:hover { border-color: var(--rust); background: var(--rust); }
+    .social-link svg { width: 14px; stroke: var(--sand); fill: none; }
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a {
+      text-decoration: none;
+      font-size: 13px;
+      color: #5a5550;
+      transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--sand); }
+    .footer-bottom {
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: #3a3530;
+      letter-spacing: 1px;
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 30px;
+    }
+    .footer-bottom-links a {
+      font-size: 12px;
+      color: #3a3530;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .footer-bottom-links a:hover { color: var(--muted); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes lineExpand {
+      from { width: 0; }
+      to { width: 40px; }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Color patches for placeholders */
+    .c1 { background: linear-gradient(145deg, #c4b5a0, #9e8e78); }
+    .c2 { background: linear-gradient(145deg, #a8b5b0, #7a8e88); }
+    .c3 { background: linear-gradient(145deg, #b5a8a0, #8e7e78); }
+    .c4 { background: linear-gradient(145deg, #c0b8a8, #a09080); }
+
+    /* Dress/shirt icon inline */
+    .cloth-icon {
+      stroke: currentColor;
+      stroke-width: 1;
+      fill: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Vôge</a>
+    <ul class="nav-links">
+      <li><a href="#">New In</a></li>
+      <li><a href="#">Women</a></li>
+      <li><a href="#">Men</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Sale</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="#" style="cursor:none;">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <a href="#" style="cursor:none;">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="#" style="cursor:none;">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-number">01</div>
+      <p class="hero-tag">Spring / Summer 2026 Collection</p>
+      <h1 class="hero-title">Wear<br>Your <em>Story</em></h1>
+      <p class="hero-desc">Effortless silhouettes crafted for the modern wardrobe. Designed to move with you, linger with you, and be remembered.</p>
+      <a href="#collections" class="hero-cta">
+        Explore Collection
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-placeholder c1">
+        <svg class="cloth-icon" width="100" height="100" viewBox="0 0 100 100">
+          <path d="M30 10 L10 30 L25 35 L25 90 L75 90 L75 35 L90 30 L70 10 L60 20 Q50 28 40 20 Z" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll Down
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span class="marquee-item">New Arrivals <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Free Shipping Over ₹2999 <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Spring Summer '26 <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sustainable Fabrics <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Easy Returns <span class="marquee-dot"></span></span>
+      <span class="marquee-item">New Arrivals <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Free Shipping Over ₹2999 <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Spring Summer '26 <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sustainable Fabrics <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Easy Returns <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="collections-header reveal">
+      <div>
+        <div class="section-label">Our Collections</div>
+        <h2 class="collections-title">Curated for <span>Every</span><br>Occasion</h2>
+      </div>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+    <div class="collection-grid reveal">
+
+      <div class="collection-card">
+        <div class="card-image">
+          <div class="card-img-inner card-placeholder c2">
+            <svg class="cloth-icon" width="70" height="70" viewBox="0 0 100 120">
+              <path d="M20 10 Q35 0 50 10 Q65 0 80 10 L95 40 L75 45 L75 110 L25 110 L25 45 L5 40 Z" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card-overlay"><a href="#" class="card-quick">Quick View</a></div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">The Linen Edit</div>
+            <div class="card-sub">Women · 24 Styles</div>
+          </div>
+          <div class="card-price">From ₹1,499</div>
+        </div>
+      </div>
+
+      <div class="collection-card">
+        <div class="card-image">
+          <div class="card-img-inner card-placeholder c3">
+            <svg class="cloth-icon" width="60" height="60" viewBox="0 0 100 100">
+              <path d="M25 10 L15 30 L30 35 L30 90 L70 90 L70 35 L85 30 L75 10 Z" stroke="white" stroke-width="2"/>
+              <line x1="30" y1="45" x2="70" y2="45" stroke="white" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card-overlay"><a href="#" class="card-quick">Quick View</a></div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Men's Essentials</div>
+            <div class="card-sub">Men · 18 Styles</div>
+          </div>
+          <div class="card-price">From ₹1,199</div>
+        </div>
+      </div>
+
+      <div class="collection-card">
+        <div class="card-image">
+          <div class="card-img-inner card-placeholder c4">
+            <svg class="cloth-icon" width="60" height="60" viewBox="0 0 100 100">
+              <path d="M35 10 Q50 5 65 10 L70 40 L80 38 L75 90 L25 90 L20 38 L30 40 Z" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card-overlay"><a href="#" class="card-quick">Quick View</a></div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Summer Dresses</div>
+            <div class="card-sub">Women · 30 Styles</div>
+          </div>
+          <div class="card-price">From ₹1,799</div>
+        </div>
+      </div>
+
+      <div class="collection-card">
+        <div class="card-image">
+          <div class="card-img-inner card-placeholder c1">
+            <svg class="cloth-icon" width="60" height="60" viewBox="0 0 100 100">
+              <path d="M20 10 L80 10 L85 90 L15 90 Z" stroke="white" stroke-width="2"/>
+              <line x1="20" y1="35" x2="80" y2="35" stroke="white" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card-overlay"><a href="#" class="card-quick">Quick View</a></div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">Tailored Trousers</div>
+            <div class="card-sub">Unisex · 12 Styles</div>
+          </div>
+          <div class="card-price">From ₹2,199</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="banner reveal">
+    <div class="banner-content">
+      <p class="banner-tag">Limited Season Drop</p>
+      <h2 class="banner-title">The <em>Statement</em><br>Jacket Edit</h2>
+      <p class="banner-text">Bold shoulders. Clean lines. Outerwear redefined for the woman who moves with purpose.</p>
+      <a href="#" class="banner-cta">
+        Shop Jackets
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="banner-visual">
+      <svg class="banner-icon" viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="1.5">
+        <path d="M10 20 L0 50 L20 55 L20 100 L80 100 L80 55 L100 50 L90 20 L65 32 Q50 40 35 32 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features reveal">
+    <div class="feature">
+      <svg class="feature-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+      <div class="feature-title">Free Shipping</div>
+      <div class="feature-text">Complimentary delivery on all orders above ₹2,999 across India.</div>
+    </div>
+    <div class="feature">
+      <svg class="feature-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5">
+        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.09"/>
+      </svg>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-text">Hassle-free returns within 30 days. No questions asked.</div>
+    </div>
+    <div class="feature">
+      <svg class="feature-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div class="feature-title">Secure Payments</div>
+      <div class="feature-text">256-bit SSL encryption on every transaction for your safety.</div>
+    </div>
+    <div class="feature">
+      <svg class="feature-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+      </svg>
+      <div class="feature-title">24/7 Support</div>
+      <div class="feature-text">Our style advisors are always here to guide you.</div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testimonials-header reveal">
+      <div class="section-label">Customer Love</div>
+      <h2 class="testimonials-title">What Our <em>Clients</em> Say</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The linen dress I ordered is absolutely stunning. The fabric feels premium and the cut is incredibly flattering. I've received so many compliments.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-location">Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Finally, a brand that understands Indian sizing and still delivers international aesthetics. The trousers fit like they were tailored just for me.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Arjun Mehta</div>
+            <div class="testi-location">Bengaluru</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Superb quality, swift delivery, and the packaging is gorgeous too. I gifted a set to my sister and she was overjoyed. Will definitely order again.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Roshni Nair</div>
+            <div class="testi-location">Chennai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter reveal">
+    <div>
+      <h2 class="newsletter-title">Stay <em>Ahead</em><br>of the Season</h2>
+      <p class="newsletter-sub">Subscribe for early access to new drops, exclusive offers, and curated style edits — delivered to your inbox.</p>
+    </div>
+    <div class="newsletter-form">
+      <div class="nl-input-wrap">
+        <input type="email" class="nl-input" placeholder="Enter your email address" />
+        <button class="nl-btn">Subscribe</button>
+      </div>
+      <p class="nl-privacy">No spam, ever. Unsubscribe anytime. We respect your privacy.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Vôge</div>
+        <p class="footer-desc">Contemporary clothing for the discerning wardrobe. Crafted with intention, worn with confidence.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" style="cursor:none;">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" style="cursor:none;">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" style="cursor:none;">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42A12.37 12.37 0 0 0 12 2C6.48 2 2 6.48 2 12a10 10 0 0 0 1.38 5.1L2 22l5.07-1.33A10 10 0 0 0 12 22c5.52 0 10-4.48 10-10a9.94 9.94 0 0 0-1.46-5.58z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Vôge. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    let mx = 0, my = 0, fx = 0, fy = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+      fx += (mx - fx) * 0.12;
+      fy += (my - fy) * 0.12;
+      follower.style.transform = `translate(${fx - 18}px, ${fy - 18}px)`;
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => follower.style.transform += ' scale(1.5)');
+      el.addEventListener('mouseleave', () => {});
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav blend on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(245,240,232,0.95)';
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.mixBlendMode = 'normal';
+        nav.style.boxShadow = '0 1px 0 rgba(0,0,0,0.06)';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.mixBlendMode = 'multiply';
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
